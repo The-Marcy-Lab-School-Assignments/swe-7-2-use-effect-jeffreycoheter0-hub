@@ -2,10 +2,21 @@ import { createEntry } from '../fetch-helpers';
 
 const MOODS = ['😢', '😠', '😐', '😊', '😂'];
 
-const EntryForm = () => {
+const EntryForm = ({ loadEntries }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
+
+    const title = form.elements.title.value;
+    const date = form.elements.date.value;
+    const mood = form.elements.mood.value;
+    const content = form.elements.content.value;
+
+    const entryData = { title, date, mood, content };
+    const { data, error } = await createEntry(entryData);
+    if (error) return console.error(error);
+
+    loadEntries();
     form.reset();
   };
 
